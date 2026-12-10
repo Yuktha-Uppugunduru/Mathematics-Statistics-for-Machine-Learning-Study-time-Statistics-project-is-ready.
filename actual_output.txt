@@ -1,0 +1,42 @@
+WEEK 02 — STUDY-TIME STATISTICS
+Study hours: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+Quiz marks:  [42.0, 48.0, 55.0, 62.0, 68.0, 74.0, 81.0, 88.0]
+
+Study-hours descriptive statistics:
+  mean: 2.8125
+  median: 2.7500
+  population_variance: 1.5586
+  sample_variance: 1.7812
+  population_std: 1.2484
+  sample_std: 1.3346
+
+Paired-vector calculations:
+  dot product (hours · marks): 1606.0000
+  population covariance: 18.6406
+  Pearson correlation: 0.9950
+
+Small-vector dot product:
+  [1, 2, 3] · [4, 5, 6] = 32.0000
+
+Gradient descent (standardized inputs and target; 1000 iterations):
+  learning rate 0.01: final MSE = 0.00998054
+  learning rate 0.1: final MSE = 0.00998054
+
+Outlier experiment (replace 5.0 hours with 25.0 hours):
+  original mean = 2.8125; outlier mean = 5.3125
+  original median = 2.7500; outlier median = 2.7500
+  original population variance = 1.5586; outlier population variance = 56.2461
+
+Constant-vector test:
+  values = [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]
+  standard deviation = 0.0000
+  correlation with quiz marks = None (undefined because one vector has zero standard deviation)
+
+Interpretation:
+  The synthetic paired data show a strong positive association between study hours and quiz marks.
+  This is correlation, not proof that extra study time alone caused higher marks.
+  Replacing 5 with 25 hours pulls the mean upward and greatly increases variance, while the median changes little.
+  Both learning rates reduce loss; the larger rate converges faster here without diverging.
+  A constant vector has zero standard deviation, so Pearson correlation is undefined; the code returns None rather than dividing by zero.
+
+Variance convention: population variance uses ddof=0; sample variance uses ddof=1.
